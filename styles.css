@@ -1,0 +1,62 @@
+/* 1. Personalización de colores de Bootstrap */
+:root {
+    --color-primario: #ff5733; /* El color naranja que pide la actividad */
+    --color-hover: #e04e2e;
+}
+
+.btn-primary {
+    background-color: var(--color-primario) !important;
+    border-color: var(--color-primario) !important;
+    transition: all 0.4s ease; /* Transición suave */
+}
+
+.btn-primary:hover {
+    background-color: var(--color-hover) !important;
+    transform: scale(1.05); /* Efecto de agrandado al pasar el mouse */
+    box-shadow: 0 4px 15px rgba(255, 87, 51, 0.4);
+}
+
+/* 2. Animación avanzada para las Cards */
+.card {
+    border-radius: 15px; /* Bordes redondeados */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-10px); /* La tarjeta sube un poco */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+}
+
+/* 3. Animación de entrada (Keyframes) */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    animation: aparecer 1s ease-out;
+}
+
+/* 4. Media Query personalizada */
+/* Cambia el color de fondo en pantallas pequeñas (celulares) */
+@media (max-width: 576px) {
+    body {
+        background-color: #f0f2f5; 
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+        color: var(--color-primario);
+    }
+    
+    .card {
+        margin-bottom: 20px;
+    }
+}
